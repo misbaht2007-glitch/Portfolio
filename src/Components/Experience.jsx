@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-5 bg-light">
+    <section id="experience" className="py-5 bg-light mx-5">
       <div className="container py-5 m-5">
         <div className="text-center mb-5">
           <h4 className="fw-bold text-primary mb-3">Experience & Education</h4>
@@ -45,7 +45,7 @@ export default function Experience() {
           </div>
 
           {/* Education */}
-          <div className="col-12 col-lg-6">
+          <div className="col-12 col-lg-6 ">
             <div className="card border-1 shadow-sm h-100">
               <div className="card-body p-5">
                 <div className="d-flex align-items-center mb-4">

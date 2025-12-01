@@ -1,9 +1,40 @@
-import React from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
-
+import { firestore } from "../firebase"; // Contact.jsx is in src/Components so ../firebase => src/firebase.js
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import React, { useState } from "react";  
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await addDoc(collection(firestore, "contact"), {
+      name: formData.name,
+      email: formData.email,
+      subject: formData.subject,
+      message: formData.message,
+      createdAt: new Date()
+    });
+    alert("Message sent!");
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Something went wrong!");
+  }
+};
   return (
-    <section id="contact" className="py-5 ">
+    <form onSubmit={handleSubmit}>
+    <section id="contact" className="py-5 mx-5">
       <div className="container py-5 m-5">
         <div className="text-center mb-5">
           <h4 className="fw-bold fs-1 text-primary mb-3">Contact Me</h4>
@@ -18,29 +49,24 @@ export default function Contact() {
             <div className="card border-1 shadow-lg rounded-4 overflow-hidden">
               <div className="card-body p-5">
 
-
-                <form
-                  action="https://formspree.io/f/your-form-id-here"  
-                  method="POST"
-                >
                   <div className="row g-4">
                     <div className="col-12 col-md-6">
                       <label htmlFor="name" className="form-label fw-semibold">Your Name</label>
-                      <input type="text" name="name" className="form-control form-control-lg rounded-pill" placeholder="Misbah T" required/>
+                      <input type="text" name="name" className="form-control form-control-lg rounded-pill" placeholder="Misbah T" value={formData.name} onChange={handleChange} required/>
                     </div>
 
                     <div className="col-12 col-md-6">
                       <label htmlFor="email" className="form-label fw-semibold">Your Email</label>
-                      <input type="email" name="email" id="email" className="form-control form-control-lg rounded-pill"placeholder="misbah@example.com" required/>
+                      <input type="email" name="email" id="email" className="form-control form-control-lg rounded-pill"placeholder="misbah@example.com"  value={formData.email} onChange={handleChange} required/>
                     </div>
                     <div className="col-12">
                       <label htmlFor="subject" className="form-label fw-semibold">Subject</label>
-                      <input type="text" name="subject" id="subject" className="form-control form-control-lg rounded-pill"placeholder="Project Discussion / Freelance Inquiry"required/>
+                      <input type="text" name="subject" id="subject" className="form-control form-control-lg rounded-pill"placeholder="Project Discussion / Freelance Inquiry"  value={formData.subject} onChange={handleChange}required/>
                     </div>
 
                     <div className="col-12">
                       <label htmlFor="message" className="form-label fw-semibold">Message</label>
-                      <textarea name="message" id="message" rows={5} className="form-control form-control-lg rounded-3"placeholder="Hi Misbah! I'd love to work with you on..."required>
+                      <textarea name="message" id="message" rows={5} className="form-control form-control-lg rounded-3"placeholder="Hi Misbah! I'd love to work with you on..." value={formData.message}  onChange={handleChange}required>
                     </textarea>
                     </div>
 
@@ -53,12 +79,12 @@ export default function Contact() {
                       </button>
                     </div>
                   </div>
-                </form>
+        
               </div>
             </div>
           </div>
 
-          {/* Contact Info & Social Links */}
+    
           <div className="col-12 col-lg-4">
             <div className="h-100 d-flex flex-column justify-content-center">
 
@@ -121,13 +147,54 @@ export default function Contact() {
 
         </div>
 
-        {/* Footer Note */}
-        <div className="text-center mt-5 pt-5 border-top">
-          <p className="text-muted">
-            © 2025 Misbah T • Built with React & Bootstrap • Made with love in Kerala
-          </p>
-        </div>
+        <footer class=" pt-5 pb-3 mt-5">
+  <div class="container text-center mt-3 border-top pt-3">
+    <div class="row">
+      <div class="col-md-3 col-6 mb-4 text-start">
+        <h3>Links</h3>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-black text-decoration-none fs-5">Home</a></li>
+          <li><a href="#" class="text-black text-decoration-none fs-5">About</a></li>
+          <li><a href="#" class="text-black text-decoration-none fs-5">Contact</a></li>
+          <li><a href="#" class="text-black text-decoration-none fs-5">Link</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-6 mb-4 text-start">
+        <h3>Socials</h3>
+        <ul class="list-unstyled">
+          <li><a href="https://www.instagram.com/misba_.h/" target="_blank"rel="noopener noreferrer" class="text-black text-decoration-none fs-5">Instagram</a></li>
+          <li><a href="https://www.facebook.com/misbah.TTTTTTTTTTT/" target="_blank"rel="noopener noreferrer" class="text-black text-decoration-none fs-5">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/misbah-t-aa1a1b39a/" target="_blank"rel="noopener noreferrer" class="text-black text-decoration-none fs-5">Linkedin</a></li>
+          <li><a href="https://github.com/misbaht2007-glitch" target="_blank"rel="noopener noreferrer" class="text-black text-decoration-none fs-5">Github</a></li> 
+        </ul>
+      </div>
+      <div class="col-md-3 col-6 mb-4 text-start">
+        <h3>Projects</h3>
+        <ul class="list-unstyled">
+          <li><a href="https://github.com/misbaht2007-glitch" class="text-black text-decoration-none fs-5">Web development</a></li>
+          <li><a href="https://github.com/misbaht2007-glitch" class="text-black text-decoration-none fs-5">UI/UX</a></li>
+          <li><a href="https://github.com/misbaht2007-glitch" class="text-black text-decoration-none fs-5">Backend Development</a></li>
+          <li><a href="https://github.com/misbaht2007-glitch" class="text-black text-decoration-none fs-5">Product Design & Development</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-6 mb-5 text-start">
+        <h3>Contact</h3>
+        <p class="small mb-0 fs-5 ">Email: misbaht@gmail.com</p>
+        <p class="small mb-0 fs-5">Phone: 7593803966</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-3 border-top pt-3">
+      <small>© 2025 Your Name. All rights reserved.</small>
+    </div>
+
+  </div>
+</footer>
+
+
       </div>
     </section>
+    </form>
   );
 }

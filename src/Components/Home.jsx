@@ -46,13 +46,13 @@ export default function Home() {
                 <button onClick={()=>{
                   navigate('/login');
                 }
-              } className="nav-link fw-semibold" >Login</button>
+              } className="nav-link fw-semibold class=nav-login" >Login</button>
               </li>
             </ul>
           </div>
         </div>
       </nav>
-      <section className="container my-5 py-5 m-5">
+      <section className="container py-5 mx-5 mt-5 ">
         <div className="row align-items-center g-5">
           <div className="col-12 col-lg-6 order-2 order-lg-1 text-center text-lg-start">
             <h1 className="display-4 fw-bold lh-base">
@@ -74,7 +74,7 @@ export default function Home() {
               </button>
             </div>
           </div>
-          <div className="col-12 col-lg-6 order-1 order-lg-2 text-center">
+          <div className="col-12 col-lg-6 order-1 order-lg-2 text-center ">
             <img
               src="https://i.pinimg.com/1200x/de/1a/f5/de1af5bb3bfd4f4109875e192ad0d658.jpg"
               alt="Developer illustration"

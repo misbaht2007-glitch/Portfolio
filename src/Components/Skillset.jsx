@@ -3,11 +3,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 export default function Skillset() {
   return (
-    <section id="skills" className="py-5 bg-white">
+    <section id="skills" className="py-5 bg-white mx-5">
       <div className="container py-5 m-5">
         <div className="row align-items-center g-5">
-
-          {/* Left: Title + Description + CTA */}
           <div className="col-12 col-lg-6 text-start">
             <h4 className="fw-bold text-primary mb-3">My Skillset</h4>
             <h2 className="display-5 fw-bold text-dark mb-4">

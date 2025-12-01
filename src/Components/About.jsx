@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 export default function About() {
   return (
-    <section id="about" className="py-5 bg-light">
+    <section id="about" className="py-5 bg-light mx-5">
       <div className="container py-4 m-5">
         <div className="row align-items-center g-5">
           {/* Image - Stacks on top on mobile */}
@@ -40,8 +40,6 @@ export default function About() {
               I enjoy turning ideas into interactive digital experiences. 
               I'm constantly learning and exploring new technologies like React.js to level up my skills.
             </p>
-
-            {/* Optional: Add skills badges or icons later */}
             <div className="mt-4">
               <span className="badge bg-primary fs-6 me-2 mb-2">HTML5</span>
               <span className="badge bg-primary fs-6 me-2 mb-2">CSS3</span>
